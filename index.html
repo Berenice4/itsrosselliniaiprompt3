@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IA Generativa e Creatività</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              background: '#020617', // Slate 950
+              surface: '#0f172a',    // Slate 900
+              surfaceHighlight: '#1e293b', // Slate 800
+              accent: '#38bdf8',     // Sky 400 (Brighter Blue)
+              accentSecondary: '#818cf8', // Indigo 400
+              techGlow: '#22d3ee',   // Cyan 400 (Electric)
+              techBright: '#67e8f9', // Cyan 300 (Even brighter)
+            },
+            backgroundImage: {
+              'tech-gradient': 'linear-gradient(to bottom right, #020617, #0f172a, #172554)',
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'glow': 'glow 2s ease-in-out infinite alternate',
+              'spin-slow': 'spin 12s linear infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              glow: {
+                '0%': { boxShadow: '0 0 5px #38bdf8' },
+                '100%': { boxShadow: '0 0 25px #22d3ee', borderColor: '#67e8f9' },
+              }
+            }
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+      body {
+        background-color: #020617;
+        color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+        height: 100vh;
+        width: 100vw;
+      }
+      
+      /* Brighter Tech Pattern */
+      .bg-tech-grid {
+        background-image: 
+          linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+        background-size: 50px 50px;
+      }
+
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+
+      .glass-panel {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        box-shadow: 0 0 40px rgba(14, 165, 233, 0.15);
+      }
+      
+      .text-glow {
+        text-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+      }
+
+      /* High contrast selection */
+      ::selection {
+        background: #22d3ee;
+        color: #000;
+      }
+      
+      /* Input reset for slide counter */
+      input[type=number]::-webkit-inner-spin-button, 
+      input[type=number]::-webkit-outer-spin-button { 
+        -webkit-appearance: none; 
+        margin: 0; 
+      }
+
+      /* PRINT STYLES FOR PDF EXPORT */
+      @media print {
+        @page {
+          size: landscape;
+          margin: 0;
+        }
+        
+        /* Force reset on root elements to allow full scroll printing */
+        html, body, #root, #app-container, main {
+          height: auto !important;
+          width: 100% !important;
+          min-height: 100vh !important;
+          overflow: visible !important;
+          position: relative !important;
+          display: block !important;
+          background-color: #020617 !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          scroll-snap-type: none !important; /* Critical: Disable snap for printing */
+        }
+
+        /* Hide UI Elements */
+        nav, aside, button, input, .fixed, .z-50, .z-40, .z-[100], .scrollbar-thin, .glass-panel-tooltips {
+          display: none !important;
+        }
+
+        /* Slides Configuration */
+        section {
+          height: 100vh !important;
+          width: 100% !important;
+          page-break-after: always;
+          break-after: page;
+          break-inside: avoid;
+          display: flex !important;
+          align-items: center;
+          justify-content: center;
+          background-color: #020617 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+          position: relative !important;
+          border: none !important;
+        }
+
+        /* Inner Slide Container overrides */
+        section > div {
+          width: 100% !important;
+          height: 100% !important;
+          max-width: none !important;
+          aspect-ratio: auto !important;
+          border: none !important;
+          box-shadow: none !important;
+          margin: 0 !important;
+          background: #020617 !important;
+          transform: none !important;
+        }
+
+        /* Ensure images print */
+        img {
+            opacity: 1 !important;
+            filter: none !important;
+            page-break-inside: avoid;
+            display: block !important;
+        }
+        
+        /* Text visibility */
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
+          color: white !important; /* Force text to be visible against dark bg */
+        }
+        
+        p, h1, h2, h3, span, li {
+            text-shadow: none !important; /* Remove glow for clearer PDF text */
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root" class="h-full w-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
